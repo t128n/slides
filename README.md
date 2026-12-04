@@ -12,8 +12,8 @@ A terminal-native reveal.js deck built on `open.css`, `t128n-reveal.css`, and `p
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>my deck</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/t128n/slides-template@main/t128n-slides.css" />
-    <script src="https://cdn.jsdelivr.net/gh/t128n/slides-template@main/t128n-slides.js" defer></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/t128n/slides@main/slides.css" />
+    <script src="https://cdn.jsdelivr.net/gh/t128n/slides@main/slides.js" defer></script>
   </head>
   <body>
     <div class="reveal">
@@ -27,7 +27,7 @@ A terminal-native reveal.js deck built on `open.css`, `t128n-reveal.css`, and `p
 </html>
 ```
 
-The stylesheet link is optional; `t128n-slides.js` injects CSS, the SVG glyph sprite, the HUD, `reveal.js`, and `pele.js` automatically.
+The stylesheet link is optional; `slides.js` injects CSS, the SVG glyph sprite, the HUD, `reveal.js`, and `pele.js` automatically.
 
 ## Documentation
 

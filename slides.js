@@ -1,8 +1,8 @@
-/* t128n-slides.js — single-script loader and runtime for t128n slide decks.
+/* slides.js — single-script loader and runtime for t128n slide decks.
  *
  * Usage (standalone via jsDelivr or local):
- *   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/t128n/slides-template@main/t128n-slides.css" />
- *   <script src="https://cdn.jsdelivr.net/gh/t128n/slides-template@main/t128n-slides.js" defer></script>
+ *   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/t128n/slides@main/slides.css" />
+ *   <script src="https://cdn.jsdelivr.net/gh/t128n/slides@main/slides.js" defer></script>
  *
  * The stylesheet link is optional; if omitted, this script injects the CSS
  * relative to its own URL.
@@ -148,7 +148,7 @@
     ensureFavicon();
 
     const hasStyles = Boolean(
-      document.querySelector('link[rel="stylesheet"][href*="t128n-slides.css"], link[rel="stylesheet"][href*="t128n-reveal.css"]')
+      document.querySelector('link[rel="stylesheet"][href*="slides.css"], link[rel="stylesheet"][href*="t128n-reveal.css"]')
     );
 
     const revealEl = document.querySelector(".reveal");

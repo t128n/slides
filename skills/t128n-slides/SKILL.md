@@ -14,7 +14,7 @@ There is no build step and no custom `font-size` styling: hierarchy comes from w
 
 ## Workflow
 
-1. **Use `t128n-slides.js` (and optional `t128n-slides.css`)** for new standalone decks—either locally (`t128n-slides.css` + `t128n-slides.js`) or via jsDelivr (`https://cdn.jsdelivr.net/gh/t128n/slides-template@main/t128n-slides.{css,js}`). You do not need to duplicate the SVG glyph sprite, `.deck-hud`, `.deck-counter`, or `reveal.js`/`pele.js` `<script>` tags; `t128n-slides.js` injects them automatically. When adding to an existing deck, edit `<div class="slides">` directly.
+1. **Use `slides.js` (and optional `slides.css`)** for new standalone decks—either locally (`slides.css` + `slides.js`) or via jsDelivr (`https://cdn.jsdelivr.net/gh/t128n/slides@main/slides.{css,js}`). You do not need to duplicate the SVG glyph sprite, `.deck-hud`, `.deck-counter`, or `reveal.js`/`pele.js` `<script>` tags; `slides.js` injects them automatically. When adding to an existing deck, edit `<div class="slides">` directly.
 2. **Pick one idea per `<section>`**. Pair a short assertion (`<h2>` or `.claim`) with a single piece of evidence (diagram, metric, quote, code, or table).
 3. **Choose a slide variant** from [references/variants.md](references/variants.md) instead of inventing custom CSS.
 4. **Verify visually** by running `npm start` (or opening the HTML file directly) and checking both light and dark modes (`t` key) plus overview (`o` key).

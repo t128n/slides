@@ -56,7 +56,7 @@ docs/reference.md#diagram
 docs/reference.md#data-grid
 docs/reference.md#swatch
 docs/reference.md#chrome-and-scripts
-docs/reference.md#t128n-slides-js
+docs/reference.md#slides-js
 docs/reference.md#deck-hud
 docs/reference.md#deck-counter
 docs/reference.md#window-deck
