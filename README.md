@@ -51,12 +51,14 @@ Keys: `→` next, `o` overview, `t` light/dark, `f` fullscreen, `Esc` exit overv
 ## Structure
 
 ```
+slides.js                single-script loader (CSS, sprite, HUD, reveal.js, pele.js)
+slides.css               optional single CSS bundle
 index.html               showcase deck
 template.html            starter deck
 favicon.svg              t128n square
 css/open.css             tokens + classless TUI, vendored unchanged
 css/t128n-reveal.css     slide shell, variants, pele theme, chrome, print rules
-js/deck.js               reveal init, pele mount, theme key, slide counter
+js/deck.js               legacy standalone init (superseded by slides.js)
 vendor/reveal.js/        reveal.css, reveal.js (UMD), LICENSE
 vendor/pele/             pele.js (global bundle), LICENSE
 docs/                    documentation and URL list

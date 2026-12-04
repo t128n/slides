@@ -6,7 +6,7 @@ This guide teaches the concepts behind the slide template in reading order. Each
 
 Most HTML presentation decks either pull in a heavy build pipeline or style every slide like a marketing landing page. Drop-shadow cards, rounded corners, and arbitrary font sizes add visual noise instead of clarity.
 
-This template builds a **Deck** on `open.css` and `t128n-reveal.css` over vendored `reveal.js` and `pele`. You write plain semantic HTML in a single file with no build step, and every **Slide** inherits one monospace type size, one **Cell** grid, `1px` rules, and `0px` border radius.
+This template builds a **Deck** on [`slides.js`](reference.md#slides-js) and [`slides.css`](reference.md#slides-js) over `open.css`, `t128n-reveal.css`, vendored `reveal.js`, and `pele`. You write plain semantic HTML in a single file with no build step, and every **Slide** inherits one monospace type size, one **Cell** grid, `1px` rules, and `0px` border radius.
 
 This unlocks a deck where structure and contrast carry the argument, and opening the HTML file works anywhere—even over `file://`.
 
@@ -93,7 +93,7 @@ This unlocks clean side-by-side comparisons without visual clutter.
 
 Hand-rolling `<svg>` boxes and arrows for architecture slides is slow, and hardcoded colors break when switching between light and dark **Schemes**.
 
-Any element with [`.pele`](reference.md#pele) containing Mermaid syntax is rendered synchronously to SVG at load time by vendored `pele.js`. CSS custom properties (`--pele-*`) map Pele's palette directly to `open.css` tokens, and the container paints a `36px` cell grid behind the diagram.
+Any element with [`.pele`](reference.md#pele) containing Mermaid syntax is rendered synchronously to SVG at load time by vendored `pele.js` (loaded automatically by [`slides.js`](reference.md#slides-js)). CSS custom properties (`--pele-*`) map Pele's palette directly to `open.css` tokens, and the container paints a `36px` cell grid behind the diagram.
 
 ```html
 <section data-slide="full">

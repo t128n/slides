@@ -101,9 +101,22 @@ def write_url_list(anchors_by_file: dict[pathlib.Path, set[str]]) -> None:
     (ROOT / "docs" / "urls.txt").write_text("\n".join(urls) + "\n")
 
 
+STALE_RE = re.compile(r"t128n-slides\.(js|css)|slides-template")
+
+
+def check_stale_names() -> list[str]:
+    errors: list[str] = []
+    for path in DOC_FILES:
+        for lineno, line in enumerate(path.read_text().splitlines(), 1):
+            m = STALE_RE.search(line)
+            if m:
+                errors.append(f"{path.relative_to(ROOT)}:{lineno}: stale reference '{m.group(0)}'")
+    return errors
+
+
 def main() -> int:
     anchors_by_file = {p: collect_anchors(p) for p in DOC_FILES}
-    errors = check_links(anchors_by_file) + check_reference_to_learn()
+    errors = check_links(anchors_by_file) + check_reference_to_learn() + check_stale_names()
     if errors:
         for err in errors:
             print(err, file=sys.stderr)
