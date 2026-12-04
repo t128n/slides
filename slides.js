@@ -208,12 +208,7 @@
     if (window.pele) {
       document.querySelectorAll(".pele").forEach((el) => {
         const src = el.textContent.trim();
-        if (!src) return;
-        try {
-          window.pele.mount(el, src);
-        } catch (err) {
-          console.error("pele mount error:", err);
-        }
+        if (src) window.pele.mount(el, src);
       });
     }
 
