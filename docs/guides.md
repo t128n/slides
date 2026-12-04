@@ -71,3 +71,48 @@ Task-oriented recipes. Each guide assumes you have read [Quick Start](quick-star
   <p class="note">no second stylesheet. no duplicated palette.</p>
 </section>
 ```
+
+## Create a custom theme with CSS tokens
+
+**End result:** a restyled **Deck** with custom colors, font, or spacing while still loading [`slides.js`](reference.md#slides-js) and [`slides.css`](reference.md#slides-js) from jsDelivr.
+
+**Assumes:** [The cell grid and fixed viewport](learn.md#the-cell-grid-and-fixed-viewport) and [Color schemes and print](learn.md#color-schemes-and-print).
+
+1. Load `slides.css` and `slides.js` in `<head>`.
+2. Add an unlayered `<style>` or `custom.css` after `slides.css` that overrides [`--slide-*`](reference.md#slide-tokens) or `--open-*` tokens using `light-dark()`.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/t128n/slides@main/slides.css" />
+<style>
+  :root {
+    --open-bg: light-dark(#faf8f5, #111214);
+    --open-bg-panel: light-dark(#ffffff, #191b1f);
+    --open-accent: light-dark(#c2410c, #fb923c);
+    --open-font: "IBM Plex Mono", ui-monospace, monospace;
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/gh/t128n/slides@main/slides.js" defer></script>
+```
+
+Because `open.css` lives in `@layer open` and [`slides.js`](reference.md#slides-js) maps `--pele-*` and `--slide-*` to `--open-*` tokens, your overrides cascade into **Panes**, **Diagrams**, and both **Schemes** automatically.
+
+## Fork the template for your own brand
+
+**End result:** a self-hosted **Deck** template with your own wordmark, favicon, and custom **Variants**.
+
+**Assumes:** [Why a terminal-native deck](learn.md#why-a-terminal-native-deck) and [Slide structure and variants](learn.md#slide-structure-and-variants).
+
+1. Fork or clone `t128n/slides`.
+2. Replace `favicon.svg` with your own square SVG icon.
+3. Replace `#wordmark` inside [`slides.js`](reference.md#slides-js) (or pass your own `<svg class="glyph-sprite">` in `<body>`, which `slides.js` preserves when already present).
+4. Add custom [`data-slide`](reference.md#data-slide) layout rules at the bottom of `css/t128n-reveal.css`:
+
+```css
+.reveal .slides section[data-slide="brand"] {
+  align-content: center;
+  border-inline-start: 4px solid var(--slide-accent);
+}
+```
+
+Keep `vendor/reveal.js/reset.css` unloaded so `open.css` **Pane** borders and table rules stay intact.
+
