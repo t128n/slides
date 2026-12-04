@@ -156,7 +156,7 @@
       revealEl.style.visibility = "hidden";
       await Promise.all([
         loadStyle("vendor/reveal.js/reveal.css"),
-        loadStyle("css/open.css"),
+        loadStyle("https://cdn.jsdelivr.net/gh/t128n/open.css@main/open.css"),
         loadStyle("css/t128n-reveal.css"),
       ]);
     }

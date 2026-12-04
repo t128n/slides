@@ -56,7 +56,6 @@ slides.css               optional single CSS bundle
 index.html               showcase deck
 template.html            starter deck
 favicon.svg              t128n square
-css/open.css             tokens + classless TUI, vendored unchanged
 css/t128n-reveal.css     slide shell, variants, pele theme, chrome, print rules
 js/deck.js               legacy standalone init (superseded by slides.js)
 vendor/reveal.js/        reveal.css, reveal.js (UMD), LICENSE
@@ -69,5 +68,5 @@ scripts/check-docs.py    docs link and cross-link check
 
 - [reveal.js](https://revealjs.com/) — MIT, Hakim El Hattab.
 - [Pele](https://pele.run/) — MIT, Obsidian.
-- [open.css](https://github.com/t128n/t128n) — token and TUI layer.
+- [open.css](https://github.com/t128n/open.css) — token and TUI layer (loaded via jsDelivr).
 - Visual language — [t128n.dev](https://t128n.dev/), [opencode.ai](https://opencode.ai/), [opentui.com](https://opentui.com/).
