@@ -147,12 +147,20 @@
   async function boot() {
     ensureFavicon();
 
-    const hasStyles = Boolean(
+    const hasCustomStyles = Boolean(
+      document.querySelector('link[rel="stylesheet"][data-slides-css]')
+    );
+    const hasDefaultStyles = Boolean(
       document.querySelector('link[rel="stylesheet"][href*="slides.css"], link[rel="stylesheet"][href*="t128n-reveal.css"]')
     );
 
     const revealEl = document.querySelector(".reveal");
-    if (!hasStyles && revealEl) {
+    if (hasCustomStyles) {
+      if (!document.querySelector('link[rel="stylesheet"][href*="reveal.css"]') && revealEl) {
+        revealEl.style.visibility = "hidden";
+        await loadStyle("vendor/reveal.js/reveal.css");
+      }
+    } else if (!hasDefaultStyles && revealEl) {
       revealEl.style.visibility = "hidden";
       await Promise.all([
         loadStyle("vendor/reveal.js/reveal.css"),

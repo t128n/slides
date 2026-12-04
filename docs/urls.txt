@@ -26,8 +26,7 @@ docs/guides.md#guides
 docs/guides.md#add-a-pele-architecture-diagram
 docs/guides.md#export-slides-to-pdf
 docs/guides.md#show-light-and-dark-tokens-side-by-side
-docs/guides.md#create-a-custom-theme-with-css-tokens
-docs/guides.md#fork-the-template-for-your-own-brand
+docs/guides.md#build-your-own-ci-compliant-slide-system
 docs/reference.md
 docs/reference.md#reference
 docs/reference.md#slide-variants

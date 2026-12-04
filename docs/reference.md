@@ -188,7 +188,7 @@ Forces `light` or `dark` **Scheme** on an `<article>` **Pane** (`background: var
 <script src="https://cdn.jsdelivr.net/gh/t128n/slides@main/slides.js" defer></script>
 ```
 
-Single-entry loader and CSS bundle. Resolves `vendor/reveal.js/`, `css/`, `favicon.svg`, and `vendor/pele/pele.js` (when `.pele` is present) relative to its own URL, injects `.glyph-sprite`, `.deck-hud`, and `.deck-counter`, and initializes `Reveal`. The `<link>` is optional; omitting it causes `slides.js` to inject the CSS before revealing `.reveal`. See [Why a terminal-native deck](learn.md#why-a-terminal-native-deck).
+Single-entry loader and CSS bundle. Resolves `vendor/reveal.js/`, `css/`, `favicon.svg`, and `vendor/pele/pele.js` (when `.pele` is present) relative to its own URL, injects `.glyph-sprite`, `.deck-hud`, and `.deck-counter`, and initializes `Reveal`. The `<link>` is optional; omitting it causes `slides.js` to inject the CSS before revealing `.reveal`. Add `data-slides-css` to a custom `<link rel="stylesheet" data-slides-css href="brand.css" />` to skip `open.css` and `t128n-reveal.css` while keeping `reveal.js` and `pele.js` initialization. See [Why a terminal-native deck](learn.md#why-a-terminal-native-deck).
 
 ### `.deck-hud`, `[data-deck-action]` {#deck-hud}
 

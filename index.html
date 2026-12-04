@@ -374,14 +374,27 @@
         </section>
 
         <!-- 19 — make your own ------------------------------------------ -->
-        <section id="custom" data-slide="code" data-slide-id="custom">
+        <section id="custom" data-slide-id="custom">
           <h2>make your own</h2>
-          <pre><code><span class="tok-key">:root</span> {
-  <span class="tok-fn">--open-bg</span>: <span class="tok-fn">light-dark</span>(<span class="tok-str">#faf8f5</span>, <span class="tok-str">#111214</span>);
-  <span class="tok-fn">--open-accent</span>: <span class="tok-fn">light-dark</span>(<span class="tok-str">#c2410c</span>, <span class="tok-str">#fb923c</span>);
-  <span class="tok-fn">--open-font</span>: <span class="tok-str">"IBM Plex Mono"</span>, <span class="tok-fn">monospace</span>;
-}</code></pre>
-          <p class="note">override tokens after <code>slides.css</code>, or fork <code>t128n/slides</code> to swap <code>favicon.svg</code> and <code>#wordmark</code>.</p>
+          <p class="muted">keep the engine and layout invariants; replace the design language.</p>
+          <div data-grid="2">
+            <article>
+              <h3>keep</h3>
+              <ul>
+                <li><code>1280×720</code> grid + consistent <code>pad-x</code></li>
+                <li>variants: <code>full</code>, <code>fact</code>, <code>quote</code>, <code>code</code></li>
+                <li><code>.pele</code> diagrams + <code>?print-pdf</code></li>
+              </ul>
+            </article>
+            <article>
+              <h3>replace</h3>
+              <pre><code>&lt;link <span class="tok-fn">rel</span>=<span class="tok-str">"stylesheet"</span>
+      <span class="tok-fn">data-slides-css</span>
+      <span class="tok-fn">href</span>=<span class="tok-str">"brand.css"</span> /&gt;
+&lt;script <span class="tok-fn">src</span>=<span class="tok-str">"…/slides.js"</span> <span class="tok-fn">defer</span>&gt;&lt;/script&gt;</code></pre>
+            </article>
+          </div>
+          <p class="note">map your CI fonts, colors, and <code>--pele-*</code> tokens in <code>brand.css</code>.</p>
         </section>
 
         <!-- 20 ---------------------------------------------------------- -->

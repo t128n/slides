@@ -72,47 +72,51 @@ Task-oriented recipes. Each guide assumes you have read [Quick Start](quick-star
 </section>
 ```
 
-## Create a custom theme with CSS tokens
+## Build your own CI-compliant slide system
 
-**End result:** a restyled **Deck** with custom colors, font, or spacing while still loading [`slides.js`](reference.md#slides-js) and [`slides.css`](reference.md#slides-js) from jsDelivr.
+**End result:** a slide system with your own typography, colors, radii, and branding that preserves the `1280×720` layout invariants, `.pele` diagrams, and PDF export from [`slides.js`](reference.md#slides-js).
 
-**Assumes:** [The cell grid and fixed viewport](learn.md#the-cell-grid-and-fixed-viewport) and [Color schemes and print](learn.md#color-schemes-and-print).
+**Assumes:** [The cell grid and fixed viewport](learn.md#the-cell-grid-and-fixed-viewport) and [Diagrams with Pele](learn.md#diagrams-with-pele).
 
-1. Load `slides.css` and `slides.js` in `<head>`.
-2. Add an unlayered `<style>` or `custom.css` after `slides.css` that overrides [`--slide-*`](reference.md#slide-tokens) or `--open-*` tokens using `light-dark()`.
+1. Create your own `brand.css` instead of loading `slides.css` (`open.css` + `t128n-reveal.css`).
+2. Keep the structural invariants in `brand.css`:
+   - `grid-template-columns: minmax(0, 1fr)` and symmetric `--slide-pad-x` / `--slide-pad-y` on `.reveal .slides > section`.
+   - Top alignment (`align-content: start`) for content slides, and centered alignment for cover, `data-slide="fact"`, and `data-slide="quote"`.
+   - `padding: 0` and full-bleed sizing for [`data-slide="full"`](reference.md#data-slide-full).
+   - [`--pele-*`](reference.md#pele) variables mapped to your brand palette, font, and border radius.
+   - `@media print` and `html.reveal-print` rules.
+3. Load `brand.css` with [`data-slides-css`](reference.md#slides-js) before [`slides.js`](reference.md#slides-js) so `slides.js` skips `open.css` and `t128n-reveal.css` while still loading `reveal.js`, `pele.js`, the HUD, and the counter:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/t128n/slides@main/slides.css" />
-<style>
-  :root {
-    --open-bg: light-dark(#faf8f5, #111214);
-    --open-bg-panel: light-dark(#ffffff, #191b1f);
-    --open-accent: light-dark(#c2410c, #fb923c);
-    --open-font: "IBM Plex Mono", ui-monospace, monospace;
-  }
-</style>
+<link rel="stylesheet" data-slides-css href="brand.css" />
 <script src="https://cdn.jsdelivr.net/gh/t128n/slides@main/slides.js" defer></script>
 ```
 
-Because `open.css` lives in `@layer open` and [`slides.js`](reference.md#slides-js) maps `--pele-*` and `--slide-*` to `--open-*` tokens, your overrides cascade into **Panes**, **Diagrams**, and both **Schemes** automatically.
-
-## Fork the template for your own brand
-
-**End result:** a self-hosted **Deck** template with your own wordmark, favicon, and custom **Variants**.
-
-**Assumes:** [Why a terminal-native deck](learn.md#why-a-terminal-native-deck) and [Slide structure and variants](learn.md#slide-structure-and-variants).
-
-1. Fork or clone `t128n/slides`.
-2. Replace `favicon.svg` with your own square SVG icon.
-3. Replace `#wordmark` inside [`slides.js`](reference.md#slides-js) (or pass your own `<svg class="glyph-sprite">` in `<body>`, which `slides.js` preserves when already present).
-4. Add custom [`data-slide`](reference.md#data-slide) layout rules at the bottom of `css/t128n-reveal.css`:
-
 ```css
-.reveal .slides section[data-slide="brand"] {
-  align-content: center;
-  border-inline-start: 4px solid var(--slide-accent);
+/* brand.css — minimal CI-compliant starter */
+.reveal .slides > section:not(.stack),
+.reveal .slides > section > section {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  padding: 48px 64px;
+}
+
+.reveal .slides section[data-slide="full"] {
+  padding: 0;
+  align-content: stretch;
+}
+
+.reveal .pele {
+  --pele-bg: #ffffff;
+  --pele-fg: #111827;
+  --pele-surface: #f8fafc;
+  --pele-border: #cbd5e1;
+  --pele-accent: #2563eb;
+  --pele-font: "Inter", system-ui, sans-serif;
+  --pele-radius: 8px;
 }
 ```
 
-Keep `vendor/reveal.js/reset.css` unloaded so `open.css` **Pane** borders and table rules stay intact.
+If you also want a custom logo or different HUD controls, place your own `<svg class="glyph-sprite">` or `.deck-hud` in `<body>`; `slides.js` preserves existing chrome elements instead of injecting defaults.
 
