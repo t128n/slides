@@ -181,6 +181,15 @@ Forces `light` or `dark` **Scheme** on an `<article>` **Pane** (`background: var
 
 ## Chrome and scripts
 
+### `t128n-slides.js`, `t128n-slides.css` {#t128n-slides-js}
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/t128n/slides-template@main/t128n-slides.css" />
+<script src="https://cdn.jsdelivr.net/gh/t128n/slides-template@main/t128n-slides.js" defer></script>
+```
+
+Single-entry loader and CSS bundle. Resolves `vendor/reveal.js/`, `css/`, `favicon.svg`, and `vendor/pele/pele.js` (when `.pele` is present) relative to its own URL, injects `.glyph-sprite`, `.deck-hud`, and `.deck-counter`, and initializes `Reveal`. The `<link>` is optional; omitting it causes `t128n-slides.js` to inject the CSS before revealing `.reveal`. See [Why a terminal-native deck](learn.md#why-a-terminal-native-deck).
+
 ### `.deck-hud`, `[data-deck-action]` {#deck-hud}
 
 Fixed bottom-left **HUD** bar containing the `.hud-brand` wordmark link and `[data-deck-action="theme"]` / `[data-deck-action="overview"]` buttons. Hidden when printing. See [Color schemes and print](learn.md#color-schemes-and-print).

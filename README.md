@@ -2,6 +2,33 @@
 
 A terminal-native reveal.js deck built on `open.css`, `t128n-reveal.css`, and `pele`.
 
+## Use via jsDelivr
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>my deck</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/t128n/slides-template@main/t128n-slides.css" />
+    <script src="https://cdn.jsdelivr.net/gh/t128n/slides-template@main/t128n-slides.js" defer></script>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <h2>hello</h2>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+```
+
+The stylesheet link is optional; `t128n-slides.js` injects CSS, the SVG glyph sprite, the HUD, `reveal.js`, and `pele.js` automatically.
+
 ## Documentation
 
 - [Quick Start](docs/quick-start.md) — copy `template.html`, add slides, and run locally.

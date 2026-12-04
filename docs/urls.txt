@@ -1,5 +1,6 @@
 README.md
 README.md#t128n-slides
+README.md#use-via-jsdelivr
 README.md#documentation
 README.md#run
 README.md#structure
@@ -8,7 +9,7 @@ GLOSSARY.md
 GLOSSARY.md#glossary
 docs/quick-start.md
 docs/quick-start.md#quick-start
-docs/quick-start.md#1-copy-the-starter-deck
+docs/quick-start.md#1-create-an-html-file
 docs/quick-start.md#2-add-a-slide
 docs/quick-start.md#3-open-the-deck
 docs/quick-start.md#next
@@ -55,6 +56,7 @@ docs/reference.md#diagram
 docs/reference.md#data-grid
 docs/reference.md#swatch
 docs/reference.md#chrome-and-scripts
+docs/reference.md#t128n-slides-js
 docs/reference.md#deck-hud
 docs/reference.md#deck-counter
 docs/reference.md#window-deck

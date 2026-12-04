@@ -4,9 +4,34 @@
 
 No install or build step is required. `reveal.js` and `pele` are vendored in `vendor/`.
 
-## 1. Copy the starter deck
+## 1. Create an HTML file
 
-Copy [`template.html`](../template.html) to a new file or edit [`index.html`](../index.html) directly.
+Use [`t128n-slides.js`](reference.md#t128n-slides-js) from jsDelivr (no clone or build step needed), or copy [`template.html`](../template.html) locally:
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>my deck</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/t128n/slides-template@main/t128n-slides.css" />
+    <script src="https://cdn.jsdelivr.net/gh/t128n/slides-template@main/t128n-slides.js" defer></script>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <h2>hello</h2>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
+```
+
+The `<link rel="stylesheet">` is optional—if omitted, [`t128n-slides.js`](reference.md#t128n-slides-js) injects the stylesheets automatically.
 
 ## 2. Add a slide
 
