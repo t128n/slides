@@ -1,0 +1,758 @@
+/*! t128n-reveal.css — a slide skin for open.css.
+ *
+ *  open.css stays the source of truth: one monospace size, a 1.5rem cell
+ *  grid, 1px rules, 0 radius. This file only adds the slide shell, the
+ *  claim/evidence layout, the glyph marks and the print overrides.
+ *
+ *  Load order: reset.css → reveal.css → open.css → this file.
+ *  Everything here is unlayered, so it wins over @layer open where needed.
+ */
+
+/* --------------------------------------------------------------- tokens -- */
+
+:root {
+  --slide-bg: var(--open-bg, #fbfbfb);
+  --slide-panel: var(--open-bg-panel, #ffffff);
+  --slide-border: var(--open-border-color, #d2d2d2);
+  --slide-fg: var(--open-text, #1a1a1a);
+  --slide-strong: var(--open-text-strong, #161616);
+  --slide-muted: var(--open-text-muted, #6b6b6b);
+  --slide-faint: var(--open-text-faint, #888888);
+  --slide-accent: var(--open-accent, #3b5cf6);
+
+  --slide-font: var(--open-font, ui-monospace, monospace);
+  --slide-size: var(--open-font-size, 0.9375rem);
+  --slide-line: var(--open-cell-h, 1.5rem);
+  --slide-pad-y: calc(var(--open-cell-h) * 2);
+  --slide-pad-x: calc(var(--open-cell-w) * 4);
+
+  --r-background-color: var(--slide-bg);
+  --r-main-color: var(--slide-fg);
+  --r-heading-color: var(--slide-strong);
+  --r-link-color: var(--slide-accent);
+  --r-main-font: var(--slide-font);
+  --r-heading-font: var(--slide-font);
+  --r-code-font: var(--slide-font);
+  --r-main-font-size: var(--slide-size);
+  --r-block-margin: var(--slide-line);
+}
+
+/* ----------------------------------------------------------- page shell -- */
+/* open.css treats <body> as a 72ch terminal window. A deck is a fixed
+ * viewport, so drop the column but keep the cell-grid tokens intact. */
+
+html:has(.reveal) {
+  font-size: 24px;
+  background: var(--slide-bg);
+}
+
+body:has(.reveal) {
+  inline-size: 100%;
+  min-block-size: 100dvh;
+  margin: 0;
+  padding: 0;
+  background: var(--slide-bg);
+}
+
+body:has(.reveal) > * {
+  margin-block: 0;
+}
+
+.reveal-viewport {
+  background: var(--slide-bg);
+  color: var(--slide-fg);
+}
+
+.reveal {
+  font-family: var(--slide-font);
+  font-size: var(--slide-size);
+  line-height: var(--slide-line);
+  font-weight: var(--open-weight, 400);
+  color: var(--slide-fg);
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+/* open.css borders every <section>; slides are sections, panes are
+ * <article>, so only the slide shell is stripped. */
+.reveal .slides section {
+  box-sizing: border-box;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.reveal .slides > section:not(.stack),
+.reveal .slides > section > section {
+  padding: var(--slide-pad-y) var(--slide-pad-x);
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+.reveal .slides section:has(> .claim, > .wordmark),
+.reveal .slides section[data-slide="fact"],
+.reveal .slides section[data-slide="quote"] {
+  align-content: center;
+}
+
+.reveal .slides section[data-slide="full"] {
+  padding: 0;
+  grid-template-rows: minmax(0, 1fr);
+  align-content: stretch;
+}
+
+.reveal .slides section[data-slide="full"] > .diagram,
+.reveal .slides section[data-slide="full"] > svg {
+  inline-size: 100%;
+  block-size: 100%;
+  max-block-size: none;
+}
+
+.reveal .slides section[data-slide="full"] > h2:first-child {
+  position: absolute;
+  inset-inline-start: var(--slide-pad-x);
+  inset-block-start: var(--slide-pad-y);
+  z-index: 2;
+  margin: 0;
+}
+
+.reveal .slides > section.stack {
+  padding: 0;
+}
+
+/* open.css treats <section> as a titled pane, giving its first heading
+ * 1ch horizontal padding and a negative top margin. Reset that for slides
+ * while keeping titled <article> panes intact. */
+.reveal .slides section > :is(h1, h2, h3, h4, h5, h6):not(.wordmark):first-child {
+  inline-size: auto;
+  margin-block: 0 var(--slide-line);
+  padding-inline: 0;
+  background: none;
+  overflow: visible;
+  white-space: normal;
+  line-height: var(--slide-line);
+}
+
+/* open.css hides [hidden] with !important; reveal uses that attribute to
+ * park off-screen slides. Re-enter the same layer so overview/print win. */
+@layer open {
+  .reveal.overview .slides section[hidden],
+  html.reveal-print .reveal .slides section[hidden] {
+    display: block !important;
+  }
+}
+
+/* ---------------------------------------------------------------- type -- */
+/* No font-size rules below this line. open.css decides the size; the deck
+ * only ever changes weight, case, colour and spacing. */
+
+.reveal .kicker {
+  margin: 0 0 var(--slide-line);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slide-faint);
+}
+
+.reveal .kicker + :is(h1, h2, h3) {
+  margin-block-start: 0;
+}
+
+.reveal .meta {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--slide-faint);
+}
+
+.reveal .muted {
+  color: var(--slide-muted);
+}
+
+.reveal .faint {
+  color: var(--slide-faint);
+}
+
+.reveal .accent {
+  color: var(--slide-accent);
+}
+
+.reveal .note {
+  margin: 0;
+  color: var(--slide-muted);
+}
+
+.reveal .wordmark {
+  display: block;
+  margin: 0 0 calc(var(--slide-line) * 1.5);
+  color: var(--slide-strong);
+}
+
+.reveal .wordmark::before {
+  content: none;
+}
+
+.reveal .wordmark svg {
+  display: block;
+  block-size: calc(var(--slide-line) * 3.5);
+  inline-size: auto;
+  fill: currentColor;
+}
+
+.reveal .claim-mark svg,
+.deck-hud .hud-wordmark,
+.deck-counter svg {
+  fill: currentColor;
+}
+
+.reveal .wordmark + h2,
+.reveal .kicker + .wordmark {
+  margin-block-start: 0;
+}
+
+.reveal .lede {
+  margin-block-end: 0;
+}
+
+/* the little t128n rule: 11ch of ink with one raised cell at 6ch */
+.reveal .bare-rule {
+  position: relative;
+  inline-size: 11ch;
+  block-size: 2px;
+  margin-block: calc(var(--slide-line) * 1.5) calc(var(--slide-line) * 0.5);
+  margin-inline: 0;
+  border: 0;
+  background: var(--slide-strong);
+}
+
+.reveal .bare-rule::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 2px;
+  inset-inline-start: 6ch;
+  inline-size: 1ch;
+  block-size: 4px;
+  background: var(--slide-strong);
+}
+
+/* The slide canvas is always 1280 logical pixels, so open.css's
+ * viewport-based grid collapse must not fire when the browser window is
+ * narrow. Restore the grid definitions inside .reveal. */
+.reveal [data-grid] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 32ch), 1fr));
+}
+
+.reveal [data-grid="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.reveal [data-grid="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.reveal [data-grid="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.reveal [data-grid="sidebar"] {
+  grid-template-columns: var(--open-sidebar-width) minmax(0, 1fr);
+}
+
+.reveal [data-grid][data-align="center"] {
+  align-items: center;
+}
+
+.reveal [data-grid],
+.reveal .tags {
+  margin-block-end: var(--slide-line);
+}
+
+.reveal :is([data-grid], .tags):last-child {
+  margin-block-end: 0;
+}
+
+/* ------------------------------------------------------------- claim/evidence -- */
+
+.reveal .claim {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(var(--open-cell-w) * 4);
+  align-items: center;
+  min-block-size: 100%;
+}
+
+.reveal .claim-mark svg {
+  display: block;
+  block-size: calc(var(--slide-line) * 5);
+  inline-size: auto;
+  color: var(--slide-strong);
+  shape-rendering: crispEdges;
+}
+
+.reveal .claim h2 {
+  margin: 0 0 var(--slide-line);
+  max-inline-size: 38ch;
+}
+
+.reveal .claim p {
+  margin: 0;
+  max-inline-size: 52ch;
+}
+
+.reveal .claim p + p {
+  margin-block-start: var(--slide-line);
+}
+
+/* --------------------------------------------------------------- panes -- */
+/* <article> is open.css's pane: 1px border, title on the border. Preserve
+ * that and only give the swatches their own ground. */
+
+.reveal .swatch {
+  background: var(--slide-bg);
+}
+
+.reveal .tokens {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reveal .tokens li {
+  display: flex;
+  align-items: center;
+  gap: var(--open-cell-w);
+  margin: 0;
+  padding-block: calc(var(--slide-line) / 2);
+  border-top: 1px solid var(--slide-border);
+}
+
+.reveal .tokens li:first-child {
+  border-top: 0;
+}
+
+.reveal article pre {
+  padding: 0;
+  background: transparent;
+}
+
+.reveal article table,
+.reveal article :is(th, td) {
+  border-inline: 0;
+}
+
+.reveal .tokens .dot {
+  flex: none;
+  inline-size: var(--open-cell-w);
+  block-size: var(--open-cell-w);
+  border: 1px solid var(--open-border-strong);
+}
+
+.reveal .tokens .dot-bg {
+  background: var(--open-bg);
+}
+
+.reveal .tokens .dot-panel {
+  background: var(--open-bg-panel);
+}
+
+.reveal .tokens .dot-text {
+  background: var(--open-text);
+}
+
+.reveal .tokens .dot-accent {
+  background: var(--open-accent);
+}
+
+.reveal .tokens code {
+  padding: 0;
+  background: none;
+  color: var(--slide-fg);
+}
+
+/* ------------------------------------------------------- slide variants -- */
+
+.reveal .fact-value {
+  margin: 0 0 calc(var(--slide-line) * 0.5);
+  font-size: calc(var(--slide-line) * 3);
+  line-height: calc(var(--slide-line) * 3);
+  font-weight: var(--open-weight-bold);
+  letter-spacing: -0.02em;
+  color: var(--slide-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.reveal .fact-label {
+  margin: 0 0 var(--slide-line);
+  font-weight: var(--open-weight-bold);
+  color: var(--slide-fg);
+  max-inline-size: 48ch;
+}
+
+.reveal section[data-slide="quote"] blockquote {
+  margin: 0 0 var(--slide-line);
+  max-inline-size: 48ch;
+  color: var(--slide-strong);
+}
+
+.reveal section[data-slide="quote"] blockquote p {
+  margin: 0;
+}
+
+.reveal section[data-slide="quote"] cite {
+  display: block;
+}
+
+/* ------------------------------------------------------- pele diagrams -- */
+
+.reveal .pele {
+  --pele-bg: var(--slide-bg);
+  --pele-fg: var(--slide-fg);
+  --pele-muted: var(--slide-muted);
+  --pele-line: var(--slide-muted);
+  --pele-surface: var(--slide-panel);
+  --pele-surface-alt: var(--open-bg-element);
+  --pele-border: var(--slide-border);
+  --pele-accent: var(--slide-accent);
+  --pele-font: var(--slide-font);
+  --pele-radius: 0px;
+
+  display: grid;
+  place-items: center;
+  margin-block-end: var(--slide-line);
+  padding: var(--open-cell-h) calc(var(--open-cell-w) * 2);
+  border: 1px solid var(--slide-border);
+  background-color: var(--slide-bg);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--slide-border) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--slide-border) 45%, transparent) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-position: -1px -1px;
+}
+
+.reveal .pele:last-child {
+  margin-block-end: 0;
+}
+
+.reveal .pele .pele {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.reveal .pele svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 420px;
+}
+
+.reveal .slides section[data-slide="full"] > .pele {
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  border: 0;
+  padding: calc(var(--open-cell-h) * 2) calc(var(--open-cell-w) * 4);
+}
+
+.reveal .slides section[data-slide="full"] > .pele svg {
+  inline-size: 100%;
+  block-size: 100%;
+  max-block-size: 100%;
+}
+
+/* ------------------------------------------------------------- diagrams -- */
+
+.reveal .diagram {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 460px;
+  color: var(--slide-fg);
+}
+
+.reveal .diagram text {
+  font-family: var(--slide-font);
+  font-size: inherit;
+  fill: currentColor;
+}
+
+.reveal .diagram .muted-fill {
+  fill: var(--slide-muted);
+}
+
+.reveal .diagram .faint-fill {
+  fill: var(--slide-faint);
+}
+
+.reveal .diagram .accent-fill {
+  fill: var(--slide-accent);
+}
+
+.reveal .diagram :is(.frame, .rule-line, .ink-line, .accent-line, .dashed-line, .panel) {
+  fill: none;
+}
+
+.reveal .diagram .frame {
+  stroke: var(--slide-border);
+  stroke-width: 1;
+}
+
+.reveal .diagram .rule-line {
+  stroke: var(--slide-border);
+  stroke-width: 1;
+}
+
+.reveal .diagram .ink-line {
+  stroke: var(--slide-fg);
+  stroke-width: 1.5;
+}
+
+.reveal .diagram .accent-line {
+  stroke: var(--slide-accent);
+  stroke-width: 1.5;
+}
+
+.reveal .diagram .dashed-line {
+  stroke: var(--slide-border);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.reveal .diagram .panel {
+  fill: var(--slide-panel);
+  stroke: var(--slide-border);
+  stroke-width: 1;
+}
+
+.reveal .diagram .fill-ink {
+  fill: var(--slide-fg);
+}
+
+.reveal .diagram .fill-muted {
+  fill: var(--slide-muted);
+}
+
+.reveal .diagram .fill-faint {
+  fill: var(--slide-faint);
+}
+
+.reveal .diagram .fill-panel {
+  fill: var(--slide-panel);
+}
+
+/* ---------------------------------------------------------------- code -- */
+
+.reveal pre {
+  border: 0;
+}
+
+.reveal pre code {
+  padding: 0;
+  background: none;
+  white-space: pre;
+}
+
+.reveal .tok-com {
+  color: var(--slide-faint);
+}
+
+.reveal .tok-key {
+  color: var(--open-accent);
+}
+
+.reveal .tok-str {
+  color: var(--open-success);
+}
+
+.reveal .tok-num {
+  color: var(--open-warning);
+}
+
+.reveal .tok-fn {
+  color: var(--open-info);
+}
+
+.reveal .tok-dim {
+  color: var(--slide-muted);
+}
+
+.reveal pre.diff ins,
+.reveal pre.diff del {
+  display: block;
+  text-decoration: none;
+}
+
+.reveal pre.diff ins::before {
+  content: "+ ";
+}
+
+.reveal pre.diff del::before {
+  content: "- ";
+}
+
+/* ---------------------------------------------------------------- tags -- */
+
+.reveal .tag {
+  display: inline-block;
+  padding-inline: 1ch;
+  border: 1px solid currentColor;
+}
+
+.reveal .tag:not([data-status]) {
+  color: var(--slide-muted);
+}
+
+.reveal .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1ch;
+  margin: 0 0 var(--slide-line);
+}
+
+.reveal .tags:last-child {
+  margin-block-end: 0;
+}
+
+/* --------------------------------------------------------------- chrome -- */
+
+.glyph-sprite {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  overflow: hidden;
+}
+
+.deck-hud {
+  position: fixed;
+  inset-inline-start: 16px;
+  inset-block-end: 10px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 1.5ch;
+  font-family: var(--slide-font);
+  font-size: 13px;
+  line-height: 1;
+  color: var(--slide-muted);
+}
+
+.deck-hud .hud-brand {
+  display: inline-flex;
+  align-items: center;
+  color: var(--slide-strong);
+}
+
+.deck-hud .hud-wordmark {
+  display: block;
+  block-size: calc(var(--open-cell-h) * 0.75);
+  inline-size: auto;
+}
+
+.deck-hud button {
+  all: unset;
+  padding: 4px 2px;
+  color: var(--slide-muted);
+  cursor: pointer;
+}
+
+.deck-hud button::before,
+.deck-hud button::after {
+  content: none;
+}
+
+.deck-hud button:hover,
+.deck-hud button:focus-visible {
+  color: var(--slide-accent);
+}
+
+.deck-hud button:focus-visible {
+  outline: 1px solid var(--slide-accent);
+  outline-offset: 3px;
+}
+
+.deck-counter {
+  position: fixed;
+  inset-inline-end: 16px;
+  inset-block-end: 10px;
+  z-index: 40;
+  font-family: var(--slide-font);
+  font-size: 13px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--slide-muted);
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .deck-hud .hud-brand {
+    display: none;
+  }
+
+  .deck-hud {
+    font-size: 10px;
+  }
+}
+
+/* ------------------------------------------------------------ adaptation -- */
+
+html.reveal-print .reveal .pdf-page > section {
+  height: 720px !important;
+  padding: var(--slide-pad-y) var(--slide-pad-x) !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+
+html.reveal-print .reveal .pdf-page > section:has(> .claim, > .wordmark),
+html.reveal-print .reveal .pdf-page > section[data-slide="fact"],
+html.reveal-print .reveal .pdf-page > section[data-slide="quote"] {
+  align-content: center;
+}
+
+html.reveal-print .reveal .pdf-page > section[data-slide="full"] {
+  padding: 0 !important;
+  grid-template-rows: minmax(0, 1fr);
+  align-content: stretch;
+}
+
+@media print {
+  /* paper is light, even when the deck was left dark */
+  :root,
+  html[data-theme] {
+    color-scheme: light !important;
+  }
+
+  /* …but an explicit theme demo stays honest */
+  .reveal [data-theme="dark"] {
+    color-scheme: dark !important;
+  }
+
+  .deck-hud,
+  .deck-counter {
+    display: none !important;
+  }
+
+  .reveal [data-cursor]::after {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal [data-cursor]::after {
+    animation: none;
+  }
+}
