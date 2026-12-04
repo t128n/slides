@@ -373,28 +373,70 @@
           </div>
         </section>
 
-        <!-- 19 — make your own ------------------------------------------ -->
+        <!-- 19–24 — make your own --------------------------------------- -->
         <section id="custom" data-slide-id="custom">
-          <h2>make your own</h2>
-          <p class="muted">keep the engine and layout invariants; replace the design language.</p>
-          <div data-grid="2">
-            <article>
-              <h3>keep</h3>
-              <ul>
-                <li><code>1280×720</code> grid + consistent <code>pad-x</code></li>
-                <li>variants: <code>full</code>, <code>fact</code>, <code>quote</code>, <code>code</code></li>
-                <li><code>.pele</code> diagrams + <code>?print-pdf</code></li>
-              </ul>
-            </article>
-            <article>
-              <h3>replace</h3>
-              <pre><code>&lt;link <span class="tok-fn">rel</span>=<span class="tok-str">"stylesheet"</span>
-      <span class="tok-fn">data-slides-css</span>
-      <span class="tok-fn">href</span>=<span class="tok-str">"brand.css"</span> /&gt;
-&lt;script <span class="tok-fn">src</span>=<span class="tok-str">"…/slides.js"</span> <span class="tok-fn">defer</span>&gt;&lt;/script&gt;</code></pre>
-            </article>
+          <div class="claim">
+            <div class="claim-mark">
+              <svg viewBox="0 0 3 5" role="img" aria-label="prompt">
+                <use href="#g-gt" width="3" height="5" />
+              </svg>
+            </div>
+            <div class="claim-copy">
+              <h2>make your own CI deck.</h2>
+              <p class="muted">keep the engine and layout invariants. replace the design language.</p>
+            </div>
           </div>
-          <p class="note">map your CI fonts, colors, and <code>--pele-*</code> tokens in <code>brand.css</code>.</p>
+        </section>
+
+        <section data-slide="code" data-slide-id="custom-entry">
+          <h2>1. swap the stylesheet</h2>
+          <pre><code><span class="tok-key">&lt;link</span> <span class="tok-fn">rel</span>=<span class="tok-str">"stylesheet"</span> <span class="tok-fn">data-slides-css</span> <span class="tok-fn">href</span>=<span class="tok-str">"brand.css"</span> <span class="tok-key">/&gt;</span>
+<span class="tok-key">&lt;script</span> <span class="tok-fn">src</span>=<span class="tok-str">"https://cdn.jsdelivr.net/gh/t128n/slides@main/slides.js"</span>
+        <span class="tok-fn">defer</span><span class="tok-key">&gt;&lt;/script&gt;</span></code></pre>
+          <p class="note"><code>data-slides-css</code> tells <code>slides.js</code> to skip <code>open.css</code> and <code>t128n-reveal.css</code> while keeping <code>reveal.js</code> and <code>pele.js</code>.</p>
+        </section>
+
+        <section data-slide="code" data-slide-id="custom-grid">
+          <h2>2. lock the 1280×720 grid</h2>
+          <pre><code><span class="tok-key">.reveal .slides &gt; section:not(.stack)</span> {
+  <span class="tok-fn">display</span>: grid !important;
+  <span class="tok-fn">grid-template-columns</span>: <span class="tok-fn">minmax</span>(<span class="tok-num">0</span>, <span class="tok-num">1fr</span>);
+  <span class="tok-fn">align-content</span>: start;
+  <span class="tok-fn">padding</span>: <span class="tok-num">48px</span> <span class="tok-num">64px</span>;
+}</code></pre>
+          <p class="note">top-align content so headings never jump; center cover, <code>fact</code>, and <code>quote</code>.</p>
+        </section>
+
+        <section data-slide-id="custom-discipline">
+          <h2>3. keep one border level</h2>
+          <ul>
+            <li>never wrap bordered tables or diagrams inside another bordered container.</li>
+            <li>use <code>data-slide="full|fact|quote|code"</code> instead of per-slide CSS.</li>
+            <li>omit newlines between <code>&lt;del&gt;</code> and <code>&lt;ins&gt;</code> inside <code>pre.diff</code>.</li>
+            <li>keep cover and end slides free of decorative rules and fake metadata.</li>
+          </ul>
+          <p class="note">restraint comes from structure, not extra chrome.</p>
+        </section>
+
+        <section data-slide="code" data-slide-id="custom-pele">
+          <h2>4. theme pele with CI tokens</h2>
+          <pre><code><span class="tok-key">.reveal .pele</span> {
+  <span class="tok-fn">--pele-bg</span>: #ffffff;   <span class="tok-fn">--pele-fg</span>: #111827;
+  <span class="tok-fn">--pele-accent</span>: #2563eb; <span class="tok-fn">--pele-radius</span>: <span class="tok-num">8px</span>;
+  <span class="tok-fn">--pele-font</span>: <span class="tok-str">"Inter"</span>, sans-serif;
+}
+<span class="tok-key">.reveal .pele .pele</span> { <span class="tok-fn">border</span>: <span class="tok-num">0</span>; <span class="tok-fn">background</span>: none; }</code></pre>
+          <p class="note">resetting <code>.pele .pele</code> prevents <code>pele.mount()</code> from painting a second grid.</p>
+        </section>
+
+        <section data-slide-id="custom-chrome">
+          <h2>5. brand chrome &amp; print</h2>
+          <ul>
+            <li>place your own <code>&lt;svg class="glyph-sprite"&gt;</code> or <code>.deck-hud</code> in <code>&lt;body&gt;</code>; <code>slides.js</code> preserves them.</li>
+            <li>use <code>light-dark()</code> + <code>color-scheme</code> so <code>t</code> toggles light and dark without duplicate palettes.</li>
+            <li>restore padding on <code>html.reveal-print .pdf-page &gt; section</code> and hide HUD in <code>@media print</code>.</li>
+          </ul>
+          <p class="note">check every change in overview (<code>o</code>), dark/light (<code>t</code>), and <code>?print-pdf</code>.</p>
         </section>
 
         <!-- 20 ---------------------------------------------------------- -->
