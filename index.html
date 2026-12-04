@@ -15,7 +15,7 @@
     <div class="reveal">
       <div class="slides">
         <!-- 01 ---------------------------------------------------------- -->
-        <section data-slide-id="title">
+        <section id="title" data-slide-id="title">
           <h1 class="wordmark">
             <span class="sr-only">t128n</span>
             <svg viewBox="0 0 18 5" aria-hidden="true">
@@ -24,6 +24,20 @@
           </h1>
           <h2>slides</h2>
           <p class="muted">a terminal-native deck system.</p>
+          <p class="tags">
+            <a href="#/use">use t128n/slides</a>
+            <span class="faint">·</span>
+            <a href="#/custom">make your own</a>
+          </p>
+        </section>
+
+        <!-- 02 — use t128n/slides --------------------------------------- -->
+        <section id="use" data-slide="code" data-slide-id="use">
+          <h2>use t128n/slides</h2>
+          <pre><code><span class="tok-key">&lt;link</span> <span class="tok-fn">rel</span>=<span class="tok-str">"stylesheet"</span>
+      <span class="tok-fn">href</span>=<span class="tok-str">"https://cdn.jsdelivr.net/gh/t128n/slides@main/slides.css"</span> <span class="tok-key">/&gt;</span>
+<span class="tok-key">&lt;script</span> <span class="tok-fn">src</span>=<span class="tok-str">"https://cdn.jsdelivr.net/gh/t128n/slides@main/slides.js"</span> <span class="tok-fn">defer</span><span class="tok-key">&gt;&lt;/script&gt;</span></code></pre>
+          <p class="note">zero build step. add <code>&lt;section&gt;</code> slides inside <code>.slides</code>.</p>
         </section>
 
         <!-- 02 ---------------------------------------------------------- -->
@@ -359,7 +373,18 @@
           </div>
         </section>
 
-        <!-- 19 ---------------------------------------------------------- -->
+        <!-- 19 — make your own ------------------------------------------ -->
+        <section id="custom" data-slide="code" data-slide-id="custom">
+          <h2>make your own</h2>
+          <pre><code><span class="tok-key">:root</span> {
+  <span class="tok-fn">--open-bg</span>: <span class="tok-fn">light-dark</span>(<span class="tok-str">#faf8f5</span>, <span class="tok-str">#111214</span>);
+  <span class="tok-fn">--open-accent</span>: <span class="tok-fn">light-dark</span>(<span class="tok-str">#c2410c</span>, <span class="tok-str">#fb923c</span>);
+  <span class="tok-fn">--open-font</span>: <span class="tok-str">"IBM Plex Mono"</span>, <span class="tok-fn">monospace</span>;
+}</code></pre>
+          <p class="note">override tokens after <code>slides.css</code>, or fork <code>t128n/slides</code> to swap <code>favicon.svg</code> and <code>#wordmark</code>.</p>
+        </section>
+
+        <!-- 20 ---------------------------------------------------------- -->
         <section data-slide-id="end">
           <p class="kicker">end of file<span data-cursor></span></p>
           <h1 class="wordmark">
